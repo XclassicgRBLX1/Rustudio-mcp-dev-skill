@@ -1,6 +1,7 @@
 {
-  "skill_name": "rustudio-mcp-dev-skill",
-  "version": "1.0.0",
+  "skill_name": "rustudio-dev-skill",
+  "repository_name": "Rustudio-mcp-dev-skill",
+  "version": "2.0.0",
   "last_verified": "2026-12-11",
   "update_interval_days": 14,
   "target": {
@@ -9,29 +10,49 @@
     "branch": "main",
     "license_of_target": "GPL-3.0-only"
   },
-  "verified_from": [
-    "README.md",
-    "AGENTS.md",
-    "docs/DEVELOPING.md",
-    "docs/ENGINE-GAPS.md",
+  "read_for_this_version": [
     "src/mcp/tools.rs",
     "src/mcp/settings.rs",
     "src/mcp/bridge.rs",
     "src/mcp/mod.rs",
     "src/mcp/web_transport.rs",
-    "src/cloud_mcp.rs"
+    "src/cloud_mcp.rs",
+    "docs/TEAMCREATE.md",
+    "docs/DEVELOPING.md",
+    "docs/ENGINE-GAPS.md",
+    "README.md (notes; a final re-read was interrupted)",
+    "AGENTS.md (notes)"
   ],
-  "mcp_tools_documented": 46,
+  "not_read": [
+    "docs/PROFILING.md",
+    "docs/AUTH.md",
+    "docs/STUDIO-PANELS.md",
+    "docs/MECHANICS.md",
+    "docs/MATERIALS.md",
+    "docs/UI-PARITY.md",
+    "plugins/ folder",
+    "examples/ folder"
+  ],
   "not_verified": [
+    "Install steps and platform table in references/rustudio-overview.md (re-check against the live README)",
     "Whether the native Android and iOS apps expose the MCP server",
     "Default per-OS sessions folder path used by the stdio bridge",
-    "Exact server name and MCP protocol version string"
+    "Exact MCP protocol version string",
+    "How DataStores behave in an unpublished local place",
+    "Plugin API coverage"
   ],
+  "mcp_tools_documented": 46,
+  "reference_files": 16,
   "changelog": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-11",
+      "changes": "Renamed skill to rustudio-dev-skill and widened it from an MCP-only skill to a full development skill: overview, Luau, project structure, networking and security, data and publishing, UI and mobile, performance, Team Create, plugins, agent safety, contributing. MCP references kept."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-11",
-      "changes": "Initial release: SKILL.md router and safety rules; references for the 46-tool catalogue, setup and security, engine gaps, CLI harness, worked examples."
+      "changes": "Initial MCP-only release (rustudio-mcp-dev-skill)."
     }
   ]
 }

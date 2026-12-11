@@ -1,87 +1,112 @@
-# Rustudio MCP Dev Skill
+# Rustudio Dev Skill
 
-An agent skill that teaches AI coding assistants to work with **[rustudio](https://github.com/rustudio-org/rustudio)**
-(the open-source, Rust-based Roblox Studio alternative with desktop, Android, iOS and web builds) and its
-built-in **MCP server** (`rustudio mcp`).
+An agent skill for **[rustudio](https://github.com/rustudio-org/rustudio)**, the open-source,
+Rust-based Roblox Studio alternative (desktop, Android, iOS, web). It is modelled on
+[roblox-dev-skill](https://github.com/msayib/roblox-dev-skill): one `SKILL.md` that routes an AI
+assistant to focused reference files, plus rules that keep it honest and safe.
 
-> **This is a skill, not an MCP server.** It ships no tools or transport. It is Markdown that an agent
-> reads. The MCP server it describes is part of rustudio itself.
+> **This is a skill, not an app or an MCP server.** It is Markdown that an agent reads. The MCP
+> server it documents (`rustudio mcp`) is part of rustudio itself.
 >
-> Not affiliated with rustudio or Roblox Corporation. rustudio is GPL-3.0-only; this repository contains
-> original documentation under MIT and no rustudio source code.
+> Not affiliated with rustudio or Roblox Corporation. rustudio is GPL-3.0-only. This repository holds
+> original documentation under MIT and contains no rustudio source code.
 
-## What the skill covers
+The GitHub repository is named `Rustudio-mcp-dev-skill`. The skill inside it is named
+`rustudio-dev-skill`, and that is the folder name agents need.
 
-- Connecting an AI client to rustudio over stdio (`rustudio mcp`), local HTTP, or the web relay
-- The full **46-tool** catalogue in five groups (`read`, `edit`, `play`, `places`, `live`) with exact parameters
-- Safety rules: dry-run defaults, unsaved-work protection, tokens, confirmations, Team Create live writes
-- Known **engine gaps** (stubs and missing APIs) so the agent does not blame user code for rustudio limits
-- The CLI harness: headless screenshots, `--play --shots`, input scripting, device simulator, benchmarks
-- Worked, verifiable sequences: fix and prove a script, playtest with input, Rojo sync, profiling, Team Create
+## What it covers
+
+| Area | File |
+|---|---|
+| What rustudio is, platforms, install, sign-in | `references/rustudio-overview.md` |
+| Luau style, strict types, task library | `references/luau-fundamentals.md` |
+| Containers, Rojo/Argon, File Sync, file formats | `references/project-structure.md` |
+| RemoteEvents, validation, server authority | `references/networking-and-security.md` |
+| DataStores, publishing, sign-in requirements | `references/datastores-and-publishing.md` |
+| Touch, mobile layout, Device Simulator | `references/ui-and-mobile.md` |
+| Profiling, benchmarks, culling toggles | `references/performance-and-profiling.md` |
+| Team Create | `references/team-create.md` |
+| Plugins and Toolbox | `references/plugins-and-extensions.md` |
+| Stubbed or missing APIs vs Roblox Studio | `references/engine-gaps.md` |
+| CLI flags, headless screenshots, env vars | `references/cli-and-harness.md` |
+| MCP setup, tokens, groups, confirmations | `references/mcp-setup-and-safety.md` |
+| All 46 MCP tools and parameters | `references/mcp-tools.md` |
+| What an agent may and may not do | `references/agent-safety.md` |
+| Changing rustudio's own Rust code | `references/contributing-to-rustudio.md` |
+| End-to-end recipes (10) | `references/worked-examples.md` |
 
 ## Install
 
-The folder must be named `rustudio-mcp-dev-skill` (it has to match the `name` in `SKILL.md`).
-
-**Antigravity (agy)**, user-wide:
+Needs `git` only. Nothing is downloaded by the installer, and it never uses sudo.
 
 ```bash
-git clone --depth 1 https://github.com/XclassicgRBLX1/Rustudio-mcp-dev-skill.git /tmp/rmds
-mkdir -p ~/.gemini/antigravity/skills/rustudio-mcp-dev-skill
-cp -r /tmp/rmds/SKILL.md /tmp/rmds/metadata.json /tmp/rmds/LICENSE /tmp/rmds/references \
-      ~/.gemini/antigravity/skills/rustudio-mcp-dev-skill/
-rm -rf /tmp/rmds
+git clone --depth 1 https://github.com/XclassicgRBLX1/Rustudio-mcp-dev-skill.git
+cd Rustudio-mcp-dev-skill
+./install.sh --dry-run      # see exactly what it will do
+./install.sh                # Antigravity (agy): ~/.gemini/antigravity/skills/rustudio-dev-skill
 ```
 
-Then start a new chat. If your build reads a different folder, copy the same folder to
-`~/.gemini/config/skills/` (IDE) or `~/.gemini/antigravity-cli/skills/` (CLI).
+Other targets: `./install.sh --target claude` (`~/.claude/skills`), `--target agents`
+(`~/.agents/skills`), `--target all`, or `--dir PATH`. Remove it again with
+`./install.sh --uninstall` (same `--target` or `--dir`). It only deletes a folder whose `SKILL.md`
+says `name: rustudio-dev-skill`.
 
-**Claude Code:** `~/.claude/skills/rustudio-mcp-dev-skill/`. **Other agents:** any folder that agent
-reads for [Agent Skills](https://agentskills.io), or `~/.agents/skills/`.
+Prefer to do it by hand? Copy `SKILL.md`, `metadata.json`, `LICENSE` and `references/` into
+`~/.gemini/antigravity/skills/rustudio-dev-skill/`.
 
-## Connect your agent to rustudio
+Then **start a new chat**. If your Antigravity build does not pick it up, copy the same folder to
+`~/.gemini/config/skills/` (IDE) or `~/.gemini/antigravity-cli/skills/` (CLI); these paths come from
+roblox-dev-skill's README and were not tested here.
 
-1. In the rustudio window, click the **MCP** button in the top bar (next to Collaborate). It is off by default.
-2. Register the server with your agent. Generic MCP JSON:
+## Connect your agent to rustudio (optional, for the MCP tools)
+
+1. In rustudio, click the **MCP** button in the top bar. It is off by default.
+2. Register the server. Generic MCP JSON:
 
    ```json
    { "mcpServers": { "rustudio": { "command": "rustudio", "args": ["mcp"] } } }
    ```
 
-   Antigravity: `agy mcp add rustudio rustudio mcp`, then `agy mcp list`.
-3. Ask the agent something (below). The skill runs a pre-flight (`tools/list`, `session_info`) first.
+   Antigravity: `agy mcp add rustudio rustudio mcp`, then `agy mcp list`. (Syntax per agy's
+   documented form; not tested against rustudio.)
+
+The skill works without MCP: it then writes code and gives you steps to run in rustudio.
 
 ## Example prompts
 
-- "Open `session_info`, then find every script that uses `wait(` and replace it with `task.wait(`. Show me the plan first."
-- "Playtest: press E, tell me what the shop menu looks like, and check Output for errors."
-- "Dry-run my Rojo project into the open place and show me what would change."
-- "Capture a 5 second profile while the boss spawns and tell me the slowest scripts."
+- "Make a mobile-friendly shop UI for my game and check it in the Device Simulator."
+- "Does `PathfindingService` work in rustudio? If not, what should I use?"
+- "Dry-run my Rojo project into the open place and show me the changes first."
+- "Profile the stutter when the boss spawns and tell me the slowest scripts."
+- "Review my RemoteEvent handlers for exploits."
 
-## Status and honesty notes
+## Honest limits
 
-- Built from rustudio `main` as read on 2026-12-11 (`metadata.json` lists the files). rustudio changes fast; the live `tools/list` always wins.
-- **Not verified:** whether the *native* Android/iOS apps expose the MCP server (the web build and desktop do), the stdio bridge's default sessions folder per OS, and the server's protocol version string.
-- General Roblox/Luau knowledge is out of scope. Pair this skill with a general Roblox skill.
+- Snapshot of rustudio `main` as of **2026-12-11**. rustudio changes quickly. `metadata.json` lists
+  what was read, what was **not** read, and what is unverified.
+- The install steps in `rustudio-overview.md` came from README notes whose final re-read was
+  interrupted. Check them against the live README.
+- Not confirmed: whether the native Android/iOS apps expose the MCP server; DataStore behaviour in an
+  unpublished local place; plugin API coverage.
+- A skill cannot enforce safety. rustudio's tool groups and confirmations do that; the skill only
+  tells the agent how to behave inside them.
+- General Roblox/Luau questions beyond rustudio are better served by roblox-dev-skill.
 
 ## Layout
 
 ```text
-rustudio-mcp-dev-skill/
-├── SKILL.md                       router, pre-flight, hard rules
-├── metadata.json                  verification date and sources
-├── LICENSE                        MIT
-└── references/
-    ├── mcp-tools.md               all 46 tools, parameters, groups
-    ├── mcp-setup-and-safety.md    transports, tokens, groups, confirmations, mobile/web
-    ├── engine-gaps.md             stubs and divergences from Roblox Studio
-    ├── cli-and-harness.md         CLI flags, env vars, device simulator, building
-    └── worked-examples.md         end-to-end sequences with "Not this" lists
+Rustudio-mcp-dev-skill/
+├── SKILL.md          router, pre-flight, standards, safety summary
+├── metadata.json     version, what was read, what was not
+├── install.sh        copies the skill into your agent's skills folder
+├── LICENSE           MIT
+└── references/       16 focused files (see table above)
 ```
 
 ## Contributing
 
-Facts must be sourced from rustudio's repository or docs. If unsure, mark it as unverified instead of guessing. Update `metadata.json` (`last_verified`, `changelog`) with every change.
+Source every fact from rustudio's repository or docs, or label it unverified. Bump `metadata.json`
+(`last_verified`, `changelog`) with every change.
 
 ## License
 
