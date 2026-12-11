@@ -1,0 +1,37 @@
+{
+  "skill_name": "rustudio-mcp-dev-skill",
+  "version": "1.0.0",
+  "last_verified": "2026-12-11",
+  "update_interval_days": 14,
+  "target": {
+    "project": "rustudio",
+    "repository": "https://github.com/rustudio-org/rustudio",
+    "branch": "main",
+    "license_of_target": "GPL-3.0-only"
+  },
+  "verified_from": [
+    "README.md",
+    "AGENTS.md",
+    "docs/DEVELOPING.md",
+    "docs/ENGINE-GAPS.md",
+    "src/mcp/tools.rs",
+    "src/mcp/settings.rs",
+    "src/mcp/bridge.rs",
+    "src/mcp/mod.rs",
+    "src/mcp/web_transport.rs",
+    "src/cloud_mcp.rs"
+  ],
+  "mcp_tools_documented": 46,
+  "not_verified": [
+    "Whether the native Android and iOS apps expose the MCP server",
+    "Default per-OS sessions folder path used by the stdio bridge",
+    "Exact server name and MCP protocol version string"
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-11",
+      "changes": "Initial release: SKILL.md router and safety rules; references for the 46-tool catalogue, setup and security, engine gaps, CLI harness, worked examples."
+    }
+  ]
+}
