@@ -26,7 +26,7 @@ The folder must be named `rustudio-mcp-dev-skill` (it has to match the `name` in
 **Antigravity (agy)**, user-wide:
 
 ```bash
-git clone --depth 1 https://github.com/<you>/rustudio-mcp-dev-skill.git /tmp/rmds
+git clone --depth 1 https://github.com/XclassicgRBLX1/Rustudio-mcp-dev-skill.git /tmp/rmds
 mkdir -p ~/.gemini/antigravity/skills/rustudio-mcp-dev-skill
 cp -r /tmp/rmds/SKILL.md /tmp/rmds/metadata.json /tmp/rmds/LICENSE /tmp/rmds/references \
       ~/.gemini/antigravity/skills/rustudio-mcp-dev-skill/
